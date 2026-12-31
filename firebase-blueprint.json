@@ -1,0 +1,920 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "An organic, herbal, or Ayurvedic product available in the Bliss storefront.",
+      "type": "object",
+      "properties": {
+        "sku": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32,
+          "pattern": "^[A-Z0-9-]+$",
+          "description": "Unique product number / SKU code."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120,
+          "description": "Display name of the product."
+        },
+        "category": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "description": "Dynamic storefront category configured by store admin."
+        },
+        "subcategory": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "Optional subcategory under the parent category."
+        },
+        "origin": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "description": "Origin region."
+        },
+        "description": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 1000,
+          "description": "Summary product description."
+        },
+        "longDescription": {
+          "type": "string",
+          "maxLength": 4000,
+          "description": "Full product overview."
+        },
+        "keyBenefits": {
+          "type": "string",
+          "maxLength": 2500,
+          "description": "Bullet/paragraph key benefits."
+        },
+        "whyChoose": {
+          "type": "string",
+          "maxLength": 2500,
+          "description": "Why choose this product section."
+        },
+        "howToUse": {
+          "type": "string",
+          "maxLength": 2500,
+          "description": "Usage directions."
+        },
+        "productDetails": {
+          "type": "string",
+          "maxLength": 2500,
+          "description": "Additional specification details."
+        },
+        "unitLabel": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 40,
+          "description": "Package size and format."
+        },
+        "certifications": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120,
+          "description": "Quality standards summary."
+        },
+        "price": {
+          "type": "number",
+          "description": "Unit price in INR."
+        },
+        "stock": {
+          "type": "number",
+          "description": "Available inventory count."
+        },
+        "stockStatus": {
+          "type": "string",
+          "enum": ["in_stock", "out_of_stock", "unlimited", "upcoming"],
+          "description": "Inventory availability mode."
+        },
+        "imageUrl": {
+          "type": "string",
+          "maxLength": 1500,
+          "description": "Primary product image URL or path."
+        },
+        "imageUrls": {
+          "type": "array",
+          "description": "Optional list of up to 4 product image URLs or paths."
+        },
+        "isActive": {
+          "type": "boolean",
+          "description": "Whether the product is visible in the storefront."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last update timestamp."
+        }
+      },
+      "required": [
+        "sku",
+        "name",
+        "category",
+        "origin",
+        "description",
+        "unitLabel",
+        "certifications",
+        "price",
+        "stock",
+        "stockStatus",
+        "imageUrl",
+        "isActive",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CatalogTaxonomy": {
+      "title": "CatalogTaxonomy",
+      "description": "Storefront categories and subcategories synchronized across deployments.",
+      "type": "object",
+      "properties": {
+        "categories": {
+          "type": "array",
+          "description": "Ordered list of storefront category names (max 100)."
+        },
+        "subcategories": {
+          "type": "object",
+          "description": "Map of category names to subcategory string arrays."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": ["categories", "subcategories", "updatedAt"]
+    },
+    "ProductMedia": {
+      "title": "ProductMedia",
+      "description": "Immutable compressed product image asset synchronized across preview and live deployments.",
+      "type": "object",
+      "properties": {
+        "mimeType": {
+          "type": "string",
+          "enum": ["image/png", "image/jpeg", "image/webp"],
+          "description": "Validated MIME type of the uploaded product image."
+        },
+        "dataBase64": {
+          "type": "string",
+          "minLength": 16,
+          "maxLength": 400000,
+          "description": "Base64-encoded compressed image binary (strictly bounded under 300 KB)."
+        },
+        "byteSize": {
+          "type": "number",
+          "description": "Decoded byte size of the image."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        }
+      },
+      "required": ["mimeType", "dataBase64", "byteSize", "createdAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private customer profile and default delivery address.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "email": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 30
+        },
+        "addressLine1": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "city": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "state": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "postalCode": {
+          "type": "string",
+          "maxLength": 24
+        },
+        "country": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "email",
+        "phone",
+        "addressLine1",
+        "city",
+        "state",
+        "postalCode",
+        "country",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer organic product order with payment verification, invoice details, and delivery tracking.",
+      "type": "object",
+      "properties": {
+        "orderNumber": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 32,
+          "pattern": "^[A-Z0-9-]+$"
+        },
+        "invoiceNumber": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 32,
+          "pattern": "^(|[A-Z0-9-]+)$"
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "customerName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "customerEmail": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "customerPhone": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 30
+        },
+        "shippingAddress": {
+          "type": "object",
+          "description": "Structured delivery address map."
+        },
+        "items": {
+          "type": "array",
+          "description": "Bounded list of purchased line items (max 25)."
+        },
+        "subtotal": {
+          "type": "number"
+        },
+        "taxAmount": {
+          "type": "number"
+        },
+        "shippingFee": {
+          "type": "number"
+        },
+        "discountPercent": {
+          "type": "number",
+          "description": "Admin-assigned distributor discount percentage applied to the order (0 to 90)."
+        },
+        "discountAmount": {
+          "type": "number",
+          "description": "Discount amount deducted from the overall order price."
+        },
+        "couponCode": {
+          "type": "string",
+          "maxLength": 32,
+          "pattern": "^(|[A-Z0-9_-]{2,32})$",
+          "description": "Applied promotional coupon code, if any."
+        },
+        "couponDiscountType": {
+          "type": "string",
+          "enum": ["fixed", "percent", "bogo"],
+          "description": "Coupon discount mode (fixed price, percentage on products, or 1+1 offer)."
+        },
+        "couponDiscountValue": {
+          "type": "number",
+          "description": "Configured coupon discount amount (INR), percentage (0 to 90), or 0 for 1+1 offer."
+        },
+        "couponDiscountAmount": {
+          "type": "number",
+          "description": "Server-calculated coupon discount deducted from the order total."
+        },
+        "totalAmount": {
+          "type": "number"
+        },
+        "currency": {
+          "type": "string",
+          "enum": ["INR", "USD"]
+        },
+        "salesChannel": {
+          "type": "string",
+          "enum": ["website", "offline"],
+          "description": "Origin channel of the order (website or offline store counter)."
+        },
+        "offlineCashier": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "Offline store employee username that billed the counter sale."
+        },
+        "paymentMethod": {
+          "type": "string",
+          "enum": ["stripe", "razorpay", "sandbox_card", "sandbox_upi", "upi_qr", "cash", "card"]
+        },
+        "paymentStatus": {
+          "type": "string",
+          "enum": ["verified", "pending_verification", "failed", "refunded"]
+        },
+        "paymentVerification": {
+          "type": "object",
+          "description": "Server-issued cryptographic payment verification metadata."
+        },
+        "deliveryStatus": {
+          "type": "string",
+          "enum": [
+            "order_placed",
+            "packed",
+            "shipped",
+            "out_for_delivery",
+            "delivered",
+            "cancelled"
+          ]
+        },
+        "trackingNumber": {
+          "type": "string",
+          "maxLength": 48,
+          "pattern": "^(|[A-Z0-9-]+)$"
+        },
+        "carrier": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "estimatedDelivery": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "trackingEvents": {
+          "type": "array",
+          "description": "Bounded milestone timeline of delivery events (max 10)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "orderNumber",
+        "invoiceNumber",
+        "userId",
+        "customerName",
+        "customerEmail",
+        "customerPhone",
+        "shippingAddress",
+        "items",
+        "subtotal",
+        "taxAmount",
+        "shippingFee",
+        "totalAmount",
+        "currency",
+        "paymentMethod",
+        "paymentStatus",
+        "paymentVerification",
+        "deliveryStatus",
+        "trackingNumber",
+        "carrier",
+        "estimatedDelivery",
+        "trackingEvents",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminRole": {
+      "title": "AdminRole",
+      "description": "Store administrator access marker keyed by user UID.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "grantedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["email", "grantedAt"]
+    },
+    "CatalogSentinel": {
+      "title": "CatalogSentinel",
+      "description": "One-time catalog seeding sentinel flag.",
+      "type": "object",
+      "properties": {
+        "seeded": {
+          "type": "boolean"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["seeded", "updatedAt"]
+    },
+    "PaymentConfig": {
+      "title": "PaymentConfig",
+      "description": "Storefront PhonePe / UPI QR payment configuration synchronized across Preview and Hostinger.",
+      "type": "object",
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "description": "Whether PhonePe / UPI QR checkout option is active."
+        },
+        "qrImageUrl": {
+          "type": "string",
+          "maxLength": 1500,
+          "description": "Uploaded QR image path (/api/media/...) or URL."
+        },
+        "upiId": {
+          "type": "string",
+          "maxLength": 100,
+          "description": "Store UPI VPA ID."
+        },
+        "merchantName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Merchant display name shown on QR."
+        },
+        "instructions": {
+          "type": "string",
+          "maxLength": 400,
+          "description": "Customer payment instructions."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["enabled", "qrImageUrl", "upiId", "merchantName", "instructions", "updatedAt"]
+    },
+    "LoginAudit": {
+      "title": "LoginAudit",
+      "description": "Customer sign-in and account registration audit log synchronized for admin reporting.",
+      "type": "object",
+      "properties": {
+        "entryNumber": {
+          "type": "number"
+        },
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "email": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "authProvider": {
+          "type": "string",
+          "enum": ["google", "password", "unknown"]
+        },
+        "eventType": {
+          "type": "string",
+          "enum": ["login", "register", "profile_update"]
+        },
+        "timestampIso": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 40
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "entryNumber",
+        "uid",
+        "email",
+        "displayName",
+        "authProvider",
+        "eventType",
+        "timestampIso",
+        "createdAt"
+      ]
+    },
+    "StoreCounters": {
+      "title": "StoreCounters",
+      "description": "Non-PII sequential numbering watermarks for orders and yearly invoices.",
+      "type": "object",
+      "properties": {
+        "lastOrderNumber": {
+          "type": "number"
+        },
+        "invoiceSequenceByYear": {
+          "type": "object",
+          "description": "Map of 4-digit year string to highest issued invoice sequence."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["lastOrderNumber", "invoiceSequenceByYear", "updatedAt"]
+    },
+    "DistributorProfile": {
+      "title": "DistributorProfile",
+      "description": "Distributor application, admin approval state, and KYC metadata synchronized across Preview and Hostinger.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "distributorCode": {
+          "type": "string",
+          "maxLength": 32,
+          "pattern": "^(|[A-Z0-9-]+)$"
+        },
+        "fullName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "businessName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "phone": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 30
+        },
+        "addressLine1": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "city": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "state": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "postalCode": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 24
+        },
+        "aadhaarNumber": {
+          "type": "string",
+          "minLength": 12,
+          "maxLength": 12,
+          "pattern": "^[0-9]{12}$"
+        },
+        "panNumber": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^[A-Z]{5}[0-9]{4}[A-Z]{1}$"
+        },
+        "aadhaarFrontMediaId": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "aadhaarBackMediaId": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "panCardMediaId": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "approved", "rejected", "suspended"]
+        },
+        "rejectionReason": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "approvedBy": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "approvedAtIso": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "discountPercent": {
+          "type": "number",
+          "description": "Admin-configured wholesale discount percentage (0 to 90) deducted from overall checkout price."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "distributorCode",
+        "fullName",
+        "businessName",
+        "email",
+        "phone",
+        "addressLine1",
+        "city",
+        "state",
+        "postalCode",
+        "aadhaarNumber",
+        "panNumber",
+        "aadhaarFrontMediaId",
+        "aadhaarBackMediaId",
+        "panCardMediaId",
+        "status",
+        "rejectionReason",
+        "approvedBy",
+        "approvedAtIso",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "DistributorKycMedia": {
+      "title": "DistributorKycMedia",
+      "description": "Confidential KYC document image (Aadhaar Front, Aadhaar Back, or PAN Card) readable only by the owning distributor or verified Admin.",
+      "type": "object",
+      "properties": {
+        "ownerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "docType": {
+          "type": "string",
+          "enum": ["aadhaar_front", "aadhaar_back", "pan_card"]
+        },
+        "mimeType": {
+          "type": "string",
+          "enum": ["image/png", "image/jpeg", "image/webp"]
+        },
+        "dataBase64": {
+          "type": "string",
+          "minLength": 16,
+          "maxLength": 400000
+        },
+        "byteSize": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerUid", "docType", "mimeType", "dataBase64", "byteSize", "createdAt"]
+    },
+    "Coupon": {
+      "title": "Coupon",
+      "description": "Storewide promotional coupon code managed by admins (fixed price discount, percentage on products, or 1+1 offer).",
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 32,
+          "pattern": "^[A-Z0-9_-]{2,32}$"
+        },
+        "discountType": {
+          "type": "string",
+          "enum": ["fixed", "percent", "bogo"]
+        },
+        "discountValue": {
+          "type": "number"
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "isActive": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["code", "discountType", "discountValue", "isActive", "createdAt", "updatedAt"]
+    },
+    "OfflineProduct": {
+      "title": "OfflineProduct",
+      "description": "In-store offline catalog item linked to the online Product ID with optional scanned barcode for 2D scanner billing.",
+      "type": "object",
+      "properties": {
+        "sku": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32,
+          "pattern": "^[A-Z0-9-]+$"
+        },
+        "barcode": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 80,
+          "pattern": "^(|[A-Za-z0-9._:/+-]{2,80})$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "category": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "unitLabel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "price": {
+          "type": "number"
+        },
+        "stock": {
+          "type": "number"
+        },
+        "stockStatus": {
+          "type": "string",
+          "enum": ["in_stock", "out_of_stock", "unlimited", "upcoming"]
+        },
+        "imageUrl": {
+          "type": "string",
+          "maxLength": 1500
+        },
+        "imageUrls": {
+          "type": "array",
+          "description": "Optional list of up to 4 offline product image URLs or paths."
+        },
+        "isActive": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "sku",
+        "barcode",
+        "name",
+        "category",
+        "unitLabel",
+        "price",
+        "stock",
+        "imageUrl",
+        "isActive",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "StoreOffers": {
+      "title": "StoreOffers",
+      "description": "Storewide promotional offers configuration synchronized across Website and Offline Store.",
+      "type": "object",
+      "properties": {
+        "bogoActive": {
+          "type": "boolean",
+          "description": "Whether the storewide 1+1 offer (buy any 2 products, lower-priced unit free) is active."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": ["bogoActive", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Product catalog entries synchronized across preview and live deployments."
+    },
+    "/catalogConfig/{configId}": {
+      "schema": { "$ref": "#/entities/CatalogTaxonomy" },
+      "description": "Storefront taxonomy (/catalogConfig/taxonomy), payment QR config (/catalogConfig/payment), and storewide offers (/catalogConfig/offers)."
+    },
+    "/productMedia/{mediaId}": {
+      "schema": { "$ref": "#/entities/ProductMedia" },
+      "description": "Immutable compressed product image assets served across Preview and Hostinger."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private customer profiles and saved addresses."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Verified customer orders, invoices, and delivery tracking milestones."
+    },
+    "/loginEvents/{eventId}": {
+      "schema": { "$ref": "#/entities/LoginAudit" },
+      "description": "Customer sign-in audit entries readable only by admins."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminRole" },
+      "description": "Trusted store administrator records."
+    },
+    "/appSettings/{settingId}": {
+      "schema": { "$ref": "#/entities/CatalogSentinel" },
+      "description": "Store initialization sentinel and sequence counter documents."
+    },
+    "/distributors/{userId}": {
+      "schema": { "$ref": "#/entities/DistributorProfile" },
+      "description": "Distributor signup applications, KYC metadata, and admin approval statuses."
+    },
+    "/distributorKycMedia/{mediaId}": {
+      "schema": { "$ref": "#/entities/DistributorKycMedia" },
+      "description": "Confidential distributor KYC document images (strictly Admin or owner read-only)."
+    },
+    "/coupons/{couponCode}": {
+      "schema": { "$ref": "#/entities/Coupon" },
+      "description": "Admin-managed coupon codes (exact code get allowed for checkout verification; list/write admin-only)."
+    },
+    "/offlineProducts/{productId}": {
+      "schema": { "$ref": "#/entities/OfflineProduct" },
+      "description": "Admin-managed offline store products with barcodes for 2D scanner POS billing."
+    }
+  }
+}

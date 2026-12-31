@@ -1,0 +1,6 @@
+{
+  "name": "TerraLeaf Herbals",
+  "description": "Organic herbal wellness, cold-pressed botanical oils, raw honey, and superfood powders with verified online payments, delivery tracking, and order invoices.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
